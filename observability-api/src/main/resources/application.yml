@@ -8,6 +8,11 @@ spring:
       ddl-auto: validate
     open-in-view: false
 
+health-check:
+  request-timeout: 5s
+  schedule-interval: 30s
+  availability-window: 5m
+
 management:
   endpoints:
     web:
