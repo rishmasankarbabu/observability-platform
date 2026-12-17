@@ -1,0 +1,11 @@
+groups:
+  - name: local-observability
+    rules:
+      - alert: CollectorMetricsExporterUnavailable
+        expr: up{job="otel-collector"} == 0
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: OpenTelemetry Collector metrics exporter is unavailable
+          description: Prometheus cannot scrape the Collector exporter at port 8889.

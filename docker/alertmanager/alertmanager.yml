@@ -1,0 +1,12 @@
+route:
+  receiver: local-noop
+  group_by:
+    - alertname
+    - job
+  group_wait: 10s
+  group_interval: 1m
+  repeat_interval: 4h
+
+# No notification integrations are configured for local development.
+receivers:
+  - name: local-noop
