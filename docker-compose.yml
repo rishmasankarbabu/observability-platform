@@ -46,6 +46,21 @@ services:
     networks:
       - observability
 
+  sample-service:
+    build:
+      context: .
+      dockerfile: sample-service/Dockerfile
+    environment:
+      OTEL_EXPORTER_OTLP_TRACES_ENDPOINT: http://otel-collector:4318/v1/traces
+      OTEL_TRACES_SAMPLING_PROBABILITY: "1.0"
+    ports:
+      - "127.0.0.1:8081:8080"
+    depends_on:
+      otel-collector:
+        condition: service_started
+    networks:
+      - observability
+
   alertmanager:
     image: prom/alertmanager:v0.28.1
     command:
